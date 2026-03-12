@@ -152,6 +152,8 @@ class TestPoissonMixtureNN:
         assert (freq > 0).all()
 
     def test_expected_frequency_with_exposure(self, tiny_model):
+        # Use eval mode to disable dropout so two forward passes are identical.
+        tiny_model.eval()
         x = torch.randn(10, 8)
         exposure = torch.ones(10) * 2.0
         freq_2yr = tiny_model.expected_frequency(x, exposure)
@@ -165,6 +167,8 @@ class TestPoissonMixtureNN:
         assert score.shape == (30,)
 
     def test_structural_zero_score_complements_pi(self, tiny_model):
+        # Eval mode ensures deterministic output from both calls.
+        tiny_model.eval()
         x = torch.randn(30, 8)
         pi, _, _ = tiny_model(x)
         score = tiny_model.structural_zero_score(x)
