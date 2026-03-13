@@ -49,7 +49,7 @@ def gini_coefficient(y_true: np.ndarray, y_pred: np.ndarray) -> float:
 
     lorenz = cum_claims / total_claims
     # Area under Lorenz curve via trapezoidal rule
-    area_lorenz = np.trapz(lorenz, dx=1.0 / n)
+    area_lorenz = (np.trapezoid if hasattr(np, "trapezoid") else np.trapz)(lorenz, dx=1.0 / n)
     # Perfect equality area = 0.5
     gini = 1.0 - 2.0 * area_lorenz
     return float(gini)
