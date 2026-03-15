@@ -55,7 +55,7 @@ plots = [
 ]
 comparison = [
     "scipy>=1.10",
-    "statsmodels>=0.14",
+    "statsmodels>=0.14.5",
 ]
 
 [project.urls]
